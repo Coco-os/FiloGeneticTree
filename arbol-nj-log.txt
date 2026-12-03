@@ -1,0 +1,58 @@
+Taxones: ['Homo_sapiens', 'Pan_troglodytes', 'Gorilla_gorilla', 'Pongo_pygmaeus', 'Hylobates_lar']
+
+===== Iteracion 1 (n = 5) =====
+Matriz D:
+                 Homo_sapiens  Pan_troglodytes  Gorilla_gorilla  Pongo_pygmaeus  Hylobates_lar
+Homo_sapiens         0.000000         0.086900         0.108949        0.144617       0.149157
+Pan_troglodytes      0.086900         0.000000         0.100519        0.143320       0.154994
+Gorilla_gorilla      0.108949         0.100519         0.000000        0.151102       0.144617
+Pongo_pygmaeus       0.144617         0.143320         0.151102        0.000000       0.153048
+Hylobates_lar        0.149157         0.154994         0.144617        0.153048       0.000000
+Matriz Q:
+                 Homo_sapiens  Pan_troglodytes  Gorilla_gorilla  Pongo_pygmaeus  Hylobates_lar
+Homo_sapiens         0.000000        -0.714656        -0.667964       -0.647860      -0.643969
+Pan_troglodytes     -0.714656         0.000000        -0.689364       -0.647860      -0.622568
+Gorilla_gorilla     -0.667964        -0.689364         0.000000       -0.643969      -0.673152
+Pongo_pygmaeus      -0.647860        -0.647860        -0.643969        0.000000      -0.734760
+Hylobates_lar       -0.643969        -0.622568        -0.673152       -0.734760       0.000000
+Par elegido: Pongo_pygmaeus y Hylobates_lar -> nuevo nodo U1, Q = -0.734760
+Ramas: Pongo_pygmaeus-U1 = 0.074903, Hylobates_lar-U1 = 0.078145
+Distancias de U1 al resto: {'Homo_sapiens': 0.070363, 'Pan_troglodytes': 0.072633, 'Gorilla_gorilla': 0.071336}
+
+===== Iteracion 2 (n = 4) =====
+Matriz D:
+                 Homo_sapiens  Pan_troglodytes  Gorilla_gorilla        U1
+Homo_sapiens         0.000000         0.086900         0.108949  0.070363
+Pan_troglodytes      0.086900         0.000000         0.100519  0.072633
+Gorilla_gorilla      0.108949         0.100519         0.000000  0.071336
+U1                   0.070363         0.072633         0.071336  0.000000
+Matriz Q:
+                 Homo_sapiens  Pan_troglodytes  Gorilla_gorilla        U1
+Homo_sapiens         0.000000        -0.352464        -0.329118 -0.339818
+Pan_troglodytes     -0.352464         0.000000        -0.339818 -0.329118
+Gorilla_gorilla     -0.329118        -0.339818         0.000000 -0.352464
+U1                  -0.339818        -0.329118        -0.352464  0.000000
+Par elegido: Gorilla_gorilla y U1 -> nuevo nodo U2, Q = -0.352464
+Ramas: Gorilla_gorilla-U2 = 0.052286, U1-U2 = 0.019050
+Distancias de U2 al resto: {'Homo_sapiens': 0.053988, 'Pan_troglodytes': 0.050908}
+
+===== Union final (3 nodos) =====
+Matriz D:
+                 Homo_sapiens  Pan_troglodytes        U2
+Homo_sapiens         0.000000         0.086900  0.053988
+Pan_troglodytes      0.086900         0.000000  0.050908
+U2                   0.053988         0.050908  0.000000
+Ramas al nodo central: Homo_sapiens = 0.044990, Pan_troglodytes = 0.041910, U2 = 0.008998
+
+Newick NJ: (Homo_sapiens:0.044990,Pan_troglodytes:0.041910,(Gorilla_gorilla:0.052286,(Pongo_pygmaeus:0.074903,Hylobates_lar:0.078145):0.019050):0.008998);
+
+===== Comparacion con Biopython (DistanceTreeConstructor.nj) =====
+Misma topologia (mismas biparticiones): True
+Diferencia maxima en distancias patristicas: 5.28e-07
+
+===== UPGMA frente a NJ =====
+Agrupaciones UPGMA: [['Homo_sapiens', 'Pan_troglodytes'], ['Hylobates_lar', 'Pongo_pygmaeus']]
+Agrupaciones NJ:    [['Homo_sapiens', 'Pan_troglodytes'], ['Hylobates_lar', 'Pongo_pygmaeus']]
+Misma topologia no enraizada: True
+Diferencia maxima en distancias patristicas: 0.002594
+UPGMA, distancia raiz-hoja (min, max): 0.075227, 0.075227  -> iguales = ultrametrico

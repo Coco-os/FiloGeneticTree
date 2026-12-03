@@ -1,0 +1,54 @@
+Taxones: ['a', 'b', 'c', 'd', 'e']
+
+===== Iteracion 1 (n = 5) =====
+Matriz D:
+     a     b     c     d    e
+a  0.0   5.0   9.0   9.0  8.0
+b  5.0   0.0  10.0  10.0  9.0
+c  9.0  10.0   0.0   8.0  7.0
+d  9.0  10.0   8.0   0.0  3.0
+e  8.0   9.0   7.0   3.0  0.0
+Matriz Q:
+      a     b     c     d     e
+a   0.0 -50.0 -38.0 -34.0 -34.0
+b -50.0   0.0 -38.0 -34.0 -34.0
+c -38.0 -38.0   0.0 -40.0 -40.0
+d -34.0 -34.0 -40.0   0.0 -48.0
+e -34.0 -34.0 -40.0 -48.0   0.0
+Par elegido: a y b -> nuevo nodo U1, Q = -50.000000
+Ramas: a-U1 = 2.000000, b-U1 = 3.000000
+Distancias de U1 al resto: {'c': 7.0, 'd': 7.0, 'e': 6.0}
+
+===== Iteracion 2 (n = 4) =====
+Matriz D:
+      c    d    e   U1
+c   0.0  8.0  7.0  7.0
+d   8.0  0.0  3.0  7.0
+e   7.0  3.0  0.0  6.0
+U1  7.0  7.0  6.0  0.0
+Matriz Q:
+       c     d     e    U1
+c    0.0 -24.0 -24.0 -28.0
+d  -24.0   0.0 -28.0 -24.0
+e  -24.0 -28.0   0.0 -24.0
+U1 -28.0 -24.0 -24.0   0.0
+Par elegido: c y U1 -> nuevo nodo U2, Q = -28.000000
+Ramas: c-U2 = 4.000000, U1-U2 = 3.000000
+Distancias de U2 al resto: {'d': 4.0, 'e': 3.0}
+
+===== Union final (3 nodos) =====
+Matriz D:
+      d    e   U2
+d   0.0  3.0  4.0
+e   3.0  0.0  3.0
+U2  4.0  3.0  0.0
+Ramas al nodo central: d = 2.000000, e = 1.000000, U2 = 2.000000
+
+Newick NJ: (d:2.000000,e:1.000000,(c:4.000000,(a:2.000000,b:3.000000):3.000000):2.000000);
+
+Prueba: la matriz es aditiva, el arbol debe reproducirla exactamente.
+Error maximo |patristica - D| = 0.00e+00 -> OK
+
+===== Comparacion con Biopython (DistanceTreeConstructor.nj) =====
+Misma topologia (mismas biparticiones): True
+Diferencia maxima en distancias patristicas: 0.00e+00
